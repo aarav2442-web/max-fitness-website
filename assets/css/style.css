@@ -1,0 +1,787 @@
+
+/* =====================================
+   MAX FITNESS - PREMIUM DESIGN
+===================================== */
+
+:root {
+    --primary: #e50914;
+    --primary-dark: #b80710;
+    --background: #090909;
+    --surface: #151515;
+    --surface-light: #202020;
+    --white: #ffffff;
+    --muted: #a1a1a1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    background: var(--background);
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+section {
+    padding: 90px 0;
+}
+
+.section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(36px, 5vw, 55px);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.section-title span {
+    color: var(--primary);
+}
+
+.section-subtitle {
+    color: var(--muted);
+    max-width: 650px;
+    margin: 0 auto 45px;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: rgba(9, 9, 9, 0.96);
+    padding: 17px 0;
+    border-bottom: 1px solid #252525;
+}
+
+.navbar-brand {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--primary) !important;
+    letter-spacing: 2px;
+}
+
+.nav-link {
+    color: #ddd !important;
+    font-size: 13px;
+    font-weight: 500;
+    margin: 0 7px;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--primary) !important;
+}
+
+.navbar-toggler {
+    border-color: #555;
+}
+
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* BUTTONS */
+
+.btn-danger {
+    background: var(--primary);
+    border-color: var(--primary);
+    border-radius: 4px;
+    padding: 12px 25px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.btn-danger:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+    transform: translateY(-3px);
+}
+
+/* HERO */
+
+.hero-section {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, rgba(0,0,0,.95), rgba(0,0,0,.55)),
+        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=85')
+        center/cover no-repeat;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero-content h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(55px, 9vw, 105px);
+    font-weight: 900;
+    line-height: 0.95;
+    text-transform: uppercase;
+}
+
+.hero-content h1 span {
+    color: var(--primary);
+}
+
+.hero-content p {
+    color: #ccc;
+    font-size: 16px;
+    margin: 25px 0;
+    max-width: 550px;
+}
+
+/* ABOUT */
+
+.about-section {
+    background: #101010;
+}
+
+.about-section img {
+    width: 100%;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.about-section p {
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+/* PROGRAMS */
+
+.programs-section {
+    background: var(--background);
+}
+
+.program-card {
+    background: var(--surface);
+    border: 1px solid #292929;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 100%;
+    transition: 0.35s;
+}
+
+.program-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary);
+}
+
+.program-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.program-card .card-body {
+    padding: 25px;
+}
+
+.program-card h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 27px;
+    text-transform: uppercase;
+}
+
+.program-card p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* TRAINERS */
+
+.trainers-section {
+    background: #101010;
+}
+
+.trainer-card {
+    background: var(--surface);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #292929;
+    transition: 0.3s;
+}
+
+.trainer-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--primary);
+}
+
+.trainer-image {
+    height: 300px;
+    position: relative;
+    overflow: hidden;
+}
+
+.trainer-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.trainer-card:hover .trainer-image img {
+    transform: scale(1.08);
+}
+
+.trainer-info {
+    padding: 22px;
+    text-align: center;
+}
+
+.trainer-info h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 27px;
+    text-transform: uppercase;
+}
+
+.trainer-info p {
+    color: var(--primary);
+    font-size: 13px;
+}
+
+/* STATISTICS */
+
+.stats-section {
+    background:
+        linear-gradient(rgba(0,0,0,.85), rgba(0,0,0,.85)),
+        url('https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&w=1600&q=85')
+        center/cover fixed;
+}
+
+.stat-box {
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.stat-box h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 50px;
+    color: var(--primary);
+    font-weight: 900;
+}
+
+.stat-box p {
+    color: #ddd;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* GALLERY */
+
+.gallery-section {
+    background: var(--background);
+}
+
+.gallery-item {
+    height: 250px;
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+/* MEMBERSHIP */
+
+.membership-section {
+    background: #101010;
+}
+
+.membership-card {
+    background: var(--surface);
+    border: 1px solid #333;
+    padding: 35px 25px;
+    text-align: center;
+    border-radius: 8px;
+    height: 100%;
+    transition: 0.3s;
+}
+
+.membership-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-8px);
+}
+
+.membership-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 30px;
+    text-transform: uppercase;
+}
+
+.membership-card .price {
+    color: var(--primary);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    margin: 20px 0;
+}
+
+.membership-card p {
+    color: var(--muted);
+}
+
+/* CONTACT */
+
+.contact-section {
+    background: var(--background);
+}
+
+.contact-section .form-control,
+.contact-section .form-select {
+    background: var(--surface);
+    color: white;
+    border: 1px solid #333;
+    padding: 14px;
+}
+
+.contact-section .form-control:focus,
+.contact-section .form-select:focus {
+    background: var(--surface);
+    color: white;
+    border-color: var(--primary);
+    box-shadow: none;
+}
+
+.contact-section .form-control::placeholder {
+    color: #999;
+}
+
+/* FOOTER */
+
+footer {
+    background: #050505;
+    border-top: 1px solid #292929;
+    padding: 45px 0 20px;
+}
+
+footer h4 {
+    color: var(--primary);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+footer p,
+footer a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+footer a:hover {
+    color: var(--primary);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    section {
+        padding: 65px 0;
+    }
+
+    .hero-section {
+        min-height: 75vh;
+        text-align: center;
+        background-position: center;
+    }
+
+    .hero-content h1 {
+        font-size: 60px;
+    }
+
+    .trainer-image {
+        height: 250px;
+    }
+
+    .gallery-item {
+        height: 180px;
+    }
+
+    .stats-section {
+        background-attachment: scroll;
+    }
+
+}
+
+/* FIX HERO AND NAVBAR CTA VISIBILITY */
+
+.navbar .btn-danger,
+.navbar a.btn-danger {
+    background: #e50914 !important;
+    color: #ffffff !important;
+    border: 1px solid #e50914 !important;
+    padding: 10px 20px;
+}
+
+.navbar .btn-danger:hover {
+    background: #b80710 !important;
+    color: #ffffff !important;
+}
+
+.hero-section .btn-outline-light {
+    color: #ffffff !important;
+    border: 1px solid #ffffff;
+}
+
+.hero-section .btn-outline-light:hover {
+    background: #e50914;
+    border-color: #e50914;
+    color: #ffffff !important;
+}
+
+.hero-section a {
+    text-decoration: none;
+}
+
+/* PROGRAM ENQUIRY BUTTONS */
+
+#programs .program-card a {
+    display: inline-block;
+    color: #e50914 !important;
+    text-decoration: none !important;
+    font-weight: 600;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+#programs .program-card a:hover {
+    color: #ffffff !important;
+    padding-left: 5px;
+}
+
+/* PREMIUM MEMBERSHIP CARDS */
+
+#membership .row > div {
+    background: #151515;
+    border: 1px solid #303030;
+    border-radius: 10px;
+    padding: 30px 25px;
+    transition: 0.3s ease;
+}
+
+#membership .row > div:hover {
+    border-color: #e50914;
+    transform: translateY(-7px);
+}
+
+#membership h3,
+#membership h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+}
+
+#membership .price {
+    color: #e50914;
+    font-size: 42px;
+    font-weight: 800;
+}
+
+#membership a.btn,
+#membership button {
+    display: inline-block;
+    background: #e50914 !important;
+    color: #ffffff !important;
+    border: 1px solid #e50914 !important;
+    text-decoration: none !important;
+    padding: 10px 24px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+#membership a.btn:hover {
+    background: #b80710 !important;
+}
+
+#membership .popular,
+#membership .badge {
+    background: #e50914;
+    color: #ffffff;
+}
+
+/* NAVBAR JOIN NOW */
+
+.navbar a[href="#contact"] {
+    color: #ffffff !important;
+    background: #e50914;
+    padding: 10px 18px;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.navbar a[href="#contact"]:hover {
+    background: #b80710;
+}
+
+/* =====================================
+   PREMIUM HERO SECTION IMPROVEMENTS
+===================================== */
+
+/* Red buttons throughout the website */
+.btn-red {
+    display: inline-block;
+    background: #e50914 !important;
+    color: #ffffff !important;
+    border: 1px solid #e50914 !important;
+    padding: 12px 26px;
+    border-radius: 5px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-decoration: none !important;
+    transition: all 0.3s ease;
+}
+
+.btn-red:hover {
+    background: #b80710 !important;
+    border-color: #b80710 !important;
+    color: #ffffff !important;
+    transform: translateY(-3px);
+}
+
+/* Hero section positioning */
+.hero-section {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Hero heading and content */
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content .hero-subtitle {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+.hero-content .hero-description {
+    color: #dddddd;
+    font-size: 16px;
+    line-height: 1.7;
+    margin: 25px 0;
+}
+
+/* Hero buttons */
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 28px;
+}
+
+.hero-buttons .btn {
+    padding: 12px 25px;
+    font-size: 15px;
+}
+
+/* Explore programs button */
+.hero-buttons .btn-outline-light {
+    color: #ffffff !important;
+    border: 1px solid #ffffff !important;
+    border-radius: 5px;
+    text-decoration: none !important;
+    transition: all 0.3s ease;
+}
+
+.hero-buttons .btn-outline-light:hover {
+    background: #e50914 !important;
+    border-color: #e50914 !important;
+    transform: translateY(-3px);
+}
+
+/* Right-side hero tagline */
+.hero-bottom-text {
+    position: absolute;
+    right: 35px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-align: right;
+}
+
+/* Mobile improvements */
+@media (max-width: 768px) {
+
+    .hero-section {
+        min-height: 75vh;
+        padding: 75px 0;
+        text-align: center;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(48px, 11vw, 65px);
+    }
+
+    .hero-content .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .hero-buttons .btn {
+        font-size: 13px;
+        padding: 11px 17px;
+    }
+
+    .hero-bottom-text {
+        display: none;
+    }
+}
+
+/* =====================================
+   MOBILE NAVBAR - PREMIUM FIX
+===================================== */
+
+@media (max-width: 991px) {
+
+    /* Navbar background */
+    .navbar {
+        background: #090909 !important;
+        padding: 12px 15px;
+        position: relative;
+        z-index: 1000;
+    }
+
+    /* Hamburger button */
+    .navbar-toggler {
+        border: 2px solid #ffffff !important;
+        padding: 8px 12px;
+        border-radius: 8px;
+        box-shadow: none !important;
+    }
+
+    /* Make hamburger lines white */
+    .navbar-toggler-icon {
+        filter: brightness(0) invert(1) !important;
+        width: 25px;
+        height: 25px;
+    }
+
+    /* Mobile menu background */
+    .navbar-collapse {
+        background: #101010 !important;
+        padding: 15px;
+        margin-top: 12px;
+        border: 1px solid #292929;
+        border-radius: 8px;
+    }
+
+    /* Navigation links */
+    .navbar-collapse .nav-link {
+        display: block;
+        color: #ffffff !important;
+        font-size: 15px;
+        font-weight: 600;
+        padding: 12px 15px !important;
+        margin: 3px 0 !important;
+        border-radius: 5px;
+        background: transparent;
+    }
+
+    .navbar-collapse .nav-link:hover {
+        color: #ffffff !important;
+        background: #252525;
+    }
+
+    /* Contact and Join Now buttons */
+    .navbar-collapse a[href="#contact"],
+    .navbar-collapse a.btn-danger {
+        display: inline-block !important;
+        width: auto !important;
+        margin: 8px 5px 0 0 !important;
+        padding: 12px 20px !important;
+        text-align: center;
+        border-radius: 5px;
+        background: #e50914 !important;
+        color: #ffffff !important;
+        border: 1px solid #e50914 !important;
+    }
+
+    .navbar-collapse a[href="#contact"]:hover,
+    .navbar-collapse a.btn-danger:hover {
+        background: #b80710 !important;
+    }
+}
+
+/* =====================================
+   ADMIN TABLE HOVER VISIBILITY FIX
+===================================== */
+
+.table tbody tr:hover td {
+    background-color: #292929 !important;
+    color: #ffffff !important;
+}
+
+.table tbody tr:hover td a {
+    color: #ffffff !important;
+}
+
+.table tbody tr:hover td strong,
+.table tbody tr:hover td span {
+    color: #ffffff !important;
+}
+
+/* =====================================
+   FIX ADMIN DASHBOARD TABLE HOVER
+===================================== */
+
+.table-hover tbody tr:hover > * {
+    --bs-table-color-state: #ffffff !important;
+    --bs-table-bg-state: #292929 !important;
+
+    color: #ffffff !important;
+    background-color: #292929 !important;
+}
+
+/* Keep all customer details readable */
+.table-hover tbody tr:hover td,
+.table-hover tbody tr:hover td strong,
+.table-hover tbody tr:hover td span,
+.table-hover tbody tr:hover td a {
+    color: #ffffff !important;
+}
+
+/* Keep form controls readable */
+.table-hover tbody tr:hover select,
+.table-hover tbody tr:hover input {
+    color: #ffffff !important;
+    background-color: #222222 !important;
+}

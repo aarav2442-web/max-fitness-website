@@ -1,0 +1,29 @@
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Temporary testing files
+test-db.php
+admin/create-admin.php
+
+# Local logs
+*.log
+error_log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE settings
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.bak
+
+# Local database credentials
+config/database.local.php

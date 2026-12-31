@@ -1,5 +1,6 @@
 
 <?php
+
 session_start();
 
 // Check admin login
@@ -7,9 +8,6 @@ if (!isset($_SESSION["admin_id"])) {
     header("Location: login.php");
     exit;
 }
-
-// Database connection
-require_once __DIR__ . "/../config/database.php";
 
 // Only allow POST requests
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
@@ -33,19 +31,42 @@ if (
 $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
 
 // Validate ID
-if (!$id) {
+if (!$id || $id <= 0) {
     header("Location: enquiries.php?error=invalid");
     exit;
 }
 
-// Delete enquiry
-$stmt = $pdo->prepare(
-    "DELETE FROM membership_enquiries
-     WHERE id = ?"
-);
+// Database connection
+require_once __DIR__ . "/../config/database.php";
 
-$stmt->execute([$id]);
+try {
 
-// Redirect back
-header("Location: enquiries.php?deleted=1");
-exit;
+    // Delete enquiry using prepared statement
+    $stmt = $pdo->prepare(
+        "DELETE FROM membership_enquiries
+         WHERE id = ?"
+    );
+
+    $stmt->execute([$id]);
+
+    // Check whether a record was deleted
+    if ($stmt->rowCount() === 0) {
+        header("Location: enquiries.php?error=notfound");
+        exit;
+    }
+
+    // Redirect after successful deletion
+    header("Location: enquiries.php?deleted=1");
+    exit;
+
+} catch (PDOException $e) {
+
+    // Log detailed error privately
+    error_log("Enquiry deletion failed: " . $e->getMessage());
+
+    http_response_code(500);
+    exit("Unable to delete enquiry. Please try again later.");
+
+}
+
+?>

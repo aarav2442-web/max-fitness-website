@@ -1,5 +1,6 @@
 
 <?php
+
 session_start();
 
 // Check admin login
@@ -7,9 +8,6 @@ if (!isset($_SESSION["admin_id"])) {
     header("Location: login.php");
     exit;
 }
-
-// Database connection
-require_once __DIR__ . "/../config/database.php";
 
 // Only allow POST requests
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
@@ -41,20 +39,61 @@ $allowed_statuses = [
 ];
 
 // Validate input
-if (!$id || !in_array($status, $allowed_statuses, true)) {
+if (
+    !$id ||
+    !is_string($status) ||
+    !in_array($status, $allowed_statuses, true)
+) {
     header("Location: enquiries.php?error=invalid");
     exit;
 }
 
-// Update database
-$stmt = $pdo->prepare(
-    "UPDATE membership_enquiries
-     SET status = ?
-     WHERE id = ?"
-);
+// Database connection
+require_once __DIR__ . "/../config/database.php";
 
-$stmt->execute([$status, $id]);
+try {
 
-// Redirect back
-header("Location: enquiries.php?updated=1");
-exit;
+    // Update enquiry status
+    $stmt = $pdo->prepare(
+        "UPDATE membership_enquiries
+         SET status = ?
+         WHERE id = ?"
+    );
+
+    $stmt->execute([$status, $id]);
+
+    // Check whether enquiry exists
+    if ($stmt->rowCount() === 0) {
+
+        $check = $pdo->prepare(
+            "SELECT id, status
+             FROM membership_enquiries
+             WHERE id = ?
+             LIMIT 1"
+        );
+
+        $check->execute([$id]);
+
+        $existing = $check->fetch(PDO::FETCH_ASSOC);
+
+        if (!$existing) {
+            header("Location: enquiries.php?error=notfound");
+            exit;
+        }
+    }
+
+    // Redirect back after successful update
+    header("Location: enquiries.php?updated=1");
+    exit;
+
+} catch (PDOException $e) {
+
+    // Log detailed error privately
+    error_log("Status update failed: " . $e->getMessage());
+
+    http_response_code(500);
+    exit("Unable to update enquiry status. Please try again later.");
+
+}
+
+?>

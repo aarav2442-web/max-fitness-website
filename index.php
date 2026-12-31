@@ -1,6 +1,18 @@
 
 <?php
+
+// Start session
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+// Generate CSRF token for membership enquiry
+if (empty($_SESSION["enquiry_csrf"])) {
+    $_SESSION["enquiry_csrf"] = bin2hex(random_bytes(32));
+}
+
 require_once "includes/header.php";
+
 ?>
 
 <!-- HERO SECTION -->
@@ -235,12 +247,16 @@ require_once "includes/header.php";
                 <div class="trainer-card">
 
                     <div class="trainer-image">
-                        <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=800"
-                             alt="Strength trainer">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=800"
+                            alt="Strength trainer"
+                        >
 
                         <div class="trainer-overlay">
                             <span>STRENGTH SPECIALIST</span>
                         </div>
+
                     </div>
 
                     <div class="trainer-info">
@@ -252,18 +268,23 @@ require_once "includes/header.php";
 
             </div>
 
+
             <!-- Trainer 2 -->
             <div class="col-md-4">
 
                 <div class="trainer-card">
 
                     <div class="trainer-image">
-                        <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=800"
-                             alt="Fitness trainer">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=800"
+                            alt="Fitness trainer"
+                        >
 
                         <div class="trainer-overlay">
                             <span>FITNESS SPECIALIST</span>
                         </div>
+
                     </div>
 
                     <div class="trainer-info">
@@ -275,18 +296,23 @@ require_once "includes/header.php";
 
             </div>
 
+
             <!-- Trainer 3 -->
             <div class="col-md-4">
 
                 <div class="trainer-card">
 
                     <div class="trainer-image">
-                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800"
-                             alt="Gym coach">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800"
+                            alt="Gym coach"
+                        >
 
                         <div class="trainer-overlay">
                             <span>BODYBUILDING COACH</span>
                         </div>
+
                     </div>
 
                     <div class="trainer-info">
@@ -370,43 +396,67 @@ require_once "includes/header.php";
 
             <div class="col-md-6">
                 <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1000"
-                         alt="Gym interior">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1000"
+                        alt="Gym interior"
+                    >
+
                 </div>
             </div>
 
             <div class="col-md-3">
                 <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=800"
-                         alt="Weight training">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=800"
+                        alt="Weight training"
+                    >
+
                 </div>
             </div>
 
             <div class="col-md-3">
                 <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800"
-                         alt="Fitness training">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800"
+                        alt="Fitness training"
+                    >
+
                 </div>
             </div>
 
             <div class="col-md-4">
                 <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1579758629938-03607ccdbaba?w=800"
-                         alt="Gym equipment">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1579758629938-03607ccdbaba?w=800"
+                        alt="Gym equipment"
+                    >
+
                 </div>
             </div>
 
             <div class="col-md-4">
                 <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?w=800"
-                         alt="Fitness workout">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?w=800"
+                        alt="Fitness workout"
+                    >
+
                 </div>
             </div>
 
             <div class="col-md-4">
                 <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800"
-                         alt="Personal training">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800"
+                        alt="Personal training"
+                    >
+
                 </div>
             </div>
 
@@ -415,6 +465,7 @@ require_once "includes/header.php";
     </div>
 
 </section>
+
 
 <!-- MEMBERSHIP SECTION -->
 <section class="membership-section section-padding" id="membership">
@@ -437,6 +488,7 @@ require_once "includes/header.php";
 
         <div class="row justify-content-center g-4">
 
+            <!-- Monthly Plan -->
             <div class="col-md-4">
 
                 <div class="price-card">
@@ -464,6 +516,7 @@ require_once "includes/header.php";
             </div>
 
 
+            <!-- Quarterly Plan -->
             <div class="col-md-4">
 
                 <div class="price-card featured-plan">
@@ -495,6 +548,7 @@ require_once "includes/header.php";
             </div>
 
 
+            <!-- Yearly Plan -->
             <div class="col-md-4">
 
                 <div class="price-card">
@@ -532,7 +586,6 @@ require_once "includes/header.php";
 </section>
 
 
-
 <!-- CONTACT SECTION -->
 <section class="contact-section py-5" id="contact">
 
@@ -545,10 +598,12 @@ require_once "includes/header.php";
         </p>
 
         <?php if (isset($_GET["enquiry"]) && $_GET["enquiry"] === "success"): ?>
+
             <div class="alert alert-success">
                 Your membership enquiry was submitted successfully!
                 Our team will contact you soon.
             </div>
+
         <?php endif; ?>
 
         <div class="row justify-content-center mt-4">
@@ -557,7 +612,15 @@ require_once "includes/header.php";
 
                 <form action="process-enquiry.php" method="POST">
 
+                    <!-- CSRF Protection -->
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="<?= htmlspecialchars($_SESSION["enquiry_csrf"], ENT_QUOTES, "UTF-8") ?>"
+                    >
+
                     <div class="mb-3">
+
                         <input
                             type="text"
                             name="full_name"
@@ -566,9 +629,11 @@ require_once "includes/header.php";
                             maxlength="100"
                             required
                         >
+
                     </div>
 
                     <div class="mb-3">
+
                         <input
                             type="tel"
                             name="phone"
@@ -577,9 +642,11 @@ require_once "includes/header.php";
                             maxlength="15"
                             required
                         >
+
                     </div>
 
                     <div class="mb-3">
+
                         <input
                             type="email"
                             name="email"
@@ -587,27 +654,51 @@ require_once "includes/header.php";
                             placeholder="Email Address (Optional)"
                             maxlength="100"
                         >
+
                     </div>
 
                     <div class="mb-3">
-                        <select name="plan" class="form-select" required>
+
+                        <select
+                            name="plan"
+                            class="form-select"
+                            required
+                        >
+
                             <option value="">Select Membership Plan</option>
-                            <option value="Monthly">Monthly - ₹999</option>
-                            <option value="Quarterly">Quarterly - ₹2,499</option>
-                            <option value="Yearly">Yearly - ₹7,999</option>
+
+                            <option value="Monthly">
+                                Monthly - ₹999
+                            </option>
+
+                            <option value="Quarterly">
+                                Quarterly - ₹2,499
+                            </option>
+
+                            <option value="Yearly">
+                                Yearly - ₹7,999
+                            </option>
+
                         </select>
+
                     </div>
 
                     <div class="mb-3">
+
                         <textarea
                             name="message"
                             class="form-control"
                             rows="4"
+                            maxlength="1000"
                             placeholder="Your Message (Optional)"
                         ></textarea>
+
                     </div>
 
-                    <button type="submit" class="btn btn-danger w-100">
+                    <button
+                        type="submit"
+                        class="btn btn-danger w-100"
+                    >
                         SUBMIT ENQUIRY
                     </button>
 
@@ -622,7 +713,8 @@ require_once "includes/header.php";
 </section>
 
 
-
 <?php
+
 require_once "includes/footer.php";
+
 ?>

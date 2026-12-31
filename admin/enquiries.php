@@ -20,6 +20,7 @@ $csrf_token = $_SESSION["csrf_token"];
 
 // Search functionality
 $search = trim($_GET["search"] ?? "");
+$search = mb_substr($search, 0, 100);
 
 if ($search !== "") {
 
@@ -369,9 +370,10 @@ function e($value) {
                     class="form-control"
                     placeholder="Search name or phone"
                     value="<?= e($search) ?>"
+                    maxlength="100"
                 >
 
-                <button class="btn btn-red">
+                <button type="submit" class="btn btn-red">
                     Search
                 </button>
 

@@ -396,19 +396,12 @@ function e($value) {
                     <tr>
 
                         <th>ID</th>
-
                         <th>Customer</th>
-
                         <th>Phone</th>
-
                         <th>Plan</th>
-
                         <th>Message</th>
-
                         <th>Status</th>
-
                         <th>Date</th>
-
                         <th>Delete</th>
 
                     </tr>
@@ -432,7 +425,6 @@ function e($value) {
                         </tr>
 
                     <?php else: ?>
-
 
                         <?php foreach ($enquiries as $item): ?>
 
@@ -499,14 +491,11 @@ function e($value) {
                                             value="<?= (int)$item["id"] ?>"
                                         >
 
-                                        <!-- CSRF TOKEN -->
-
                                         <input
                                             type="hidden"
                                             name="csrf_token"
                                             value="<?= e($csrf_token) ?>"
                                         >
-
 
                                         <select
                                             name="status"
@@ -519,12 +508,10 @@ function e($value) {
                                                 New
                                             </option>
 
-
                                             <option value="contacted"
                                                 <?= $item["status"] === "contacted" ? "selected" : "" ?>>
                                                 Contacted
                                             </option>
-
 
                                             <option value="closed"
                                                 <?= $item["status"] === "closed" ? "selected" : "" ?>>
@@ -545,47 +532,27 @@ function e($value) {
                                 </td>
 
 
-                                
-<!-- DELETE FORM -->
-<td>
+                                <!-- DELETE FORM -->
 
-    <form
-        method="POST"
-        action="delete-enquiry.php"
-        onsubmit="return window.confirm('Are you sure you want to delete this enquiry? This action cannot be undone.');"
-    >
+                                <td>
 
-        <input
-            type="hidden"
-            name="id"
-            value="<?= (int)$item["id"] ?>"
-        >
+                                    <form
+                                        method="POST"
+                                        action="delete-enquiry.php"
+                                        onsubmit="return window.confirm('Are you sure you want to delete this enquiry? This action cannot be undone.');"
+                                    >
 
-        <input
-            type="hidden"
-            name="csrf_token"
-            value="<?= e($csrf_token) ?>"
-        >
-
-        <button
-            type="submit"
-            class="btn btn-danger btn-sm"
-        >
-            Delete
-        </button>
-
-    </form>
-
-</td>
-
-                                        <!-- CSRF TOKEN -->
+                                        <input
+                                            type="hidden"
+                                            name="id"
+                                            value="<?= (int)$item["id"] ?>"
+                                        >
 
                                         <input
                                             type="hidden"
                                             name="csrf_token"
                                             value="<?= e($csrf_token) ?>"
                                         >
-
 
                                         <button
                                             type="submit"
@@ -601,7 +568,6 @@ function e($value) {
                             </tr>
 
                         <?php endforeach; ?>
-
 
                     <?php endif; ?>
 
